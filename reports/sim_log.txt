@@ -1,0 +1,51 @@
+@1205ns:(report note): === Test 1: TX, bit-by-bit check of TxD ===
+@92365ns:(report note): TX  -> 0x55  bits on line OK
+@205225ns:(report note): TX  -> 0xA3  bits on line OK
+@318085ns:(report note): TX  -> 0x00  bits on line OK
+@430945ns:(report note): TX  -> 0xFF  bits on line OK
+@543805ns:(report note): TX  -> 0x5A  bits on line OK
+@656665ns:(report note): TX  -> 0x4F  bits on line OK
+@678365ns:(report note): === Test 2: RX at nominal baud ===
+@760005ns:(report note): RX  <- 0x3C  (rx_valid)
+@765170555550fs:(report note): RX nominal: 0x3C  OK
+@855585ns:(report note): RX  <- 0x81  (rx_valid)
+@860656111100fs:(report note): RX nominal: 0x81  OK
+@951165ns:(report note): RX  <- 0xE7  (rx_valid)
+@956141666650fs:(report note): RX nominal: 0xE7  OK
+@1046745ns:(report note): RX  <- 0x18  (rx_valid)
+@1051627222200fs:(report note): RX nominal: 0x18  OK
+@1142325ns:(report note): RX  <- 0xC5  (rx_valid)
+@1147112777750fs:(report note): RX nominal: 0xC5  OK
+@1155792777750fs:(report note): === Test 2b: RX with +2 % and -2 % baud deviation ===
+@1237905ns:(report note): RX  <- 0x3C  (rx_valid)
+@1240896263580fs:(report note): RX +2%: 0x3C  OK
+@1331325ns:(report note): RX  <- 0x3C  (rx_valid)
+@1338117930240fs:(report note): RX -2%: 0x3C  OK
+@1428525ns:(report note): RX  <- 0x81  (rx_valid)
+@1431901416070fs:(report note): RX +2%: 0x81  OK
+@1522485ns:(report note): RX  <- 0x81  (rx_valid)
+@1529123082730fs:(report note): RX -2%: 0x81  OK
+@1619685ns:(report note): RX  <- 0xE7  (rx_valid)
+@1622906568560fs:(report note): RX +2%: 0xE7  OK
+@1713645ns:(report note): RX  <- 0xE7  (rx_valid)
+@1720128235220fs:(report note): RX -2%: 0xE7  OK
+@1810845ns:(report note): RX  <- 0x18  (rx_valid)
+@1813911721050fs:(report note): RX +2%: 0x18  OK
+@1904265ns:(report note): RX  <- 0x18  (rx_valid)
+@1911133387710fs:(report note): RX -2%: 0x18  OK
+@2001465ns:(report note): RX  <- 0xC5  (rx_valid)
+@2004916873540fs:(report note): RX +2%: 0xC5  OK
+@2095425ns:(report note): RX  <- 0xC5  (rx_valid)
+@2102138540200fs:(report note): RX -2%: 0xC5  OK
+@2110818540200fs:(report note): === Test 3: framing error (stop bit = 0) ===
+@2192625ns:(report note): RX  framing error (rx_frame_err)
+@2197624095750fs:(report note): FE: framing error detected  OK
+@2223664095750fs:(report note): === Test 4: 1 us glitch must be ignored ===
+@2328824095750fs:(report note): GLITCH: ignored  OK
+@2328824095750fs:(report note): === Test 5: internal loopback TX -> RX ===
+@2436705ns:(report note): RX  <- 0x5A  (rx_valid)
+@2436705ns:(report note): LOOP: 0x5A  OK
+@2540925ns:(report note): RX  <- 0x4F  (rx_valid)
+@2540925ns:(report note): LOOP: 0x4F  OK
+@2571895ns:(report note): === Summary: TX frames = 8, RX valid = 17, RX framing errors = 1, check errors = 0
+@2571895ns:(report note): TEST PASSED

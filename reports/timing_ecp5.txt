@@ -1,0 +1,5 @@
+	          TRELLIS_IO:      26/    197    13%
+	                DCCA:       1/     56     1%
+	          TRELLIS_FF:      64/  24288     0%
+	        TRELLIS_COMB:     108/  24288     0%
+Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 215.89 MHz (PASS at 100.00 MHz)
