@@ -1,0 +1,21 @@
+
+3. Printing statistics.
+
+=== uart_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      175 wires
+      372 wire bits
+      175 public wires
+      372 public wire bits
+       12 ports
+       26 port bits
+      182 cells
+        4   $scopeinfo
+        8   CCU2C
+        7   L6MUX21
+       82   LUT4
+       17   PFUMX
+       64   TRELLIS_FF
+

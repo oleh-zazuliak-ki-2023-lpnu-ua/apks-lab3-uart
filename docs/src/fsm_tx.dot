@@ -1,0 +1,19 @@
+digraph fsm_tx {
+  rankdir=LR; dpi=150; bgcolor=white;
+  node [shape=circle, style=filled, fillcolor="#e8eef8", color="#1f4e9c", fontname="DejaVu Sans", fontsize=12, width=1.1, fixedsize=true];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#333333"];
+  init [shape=point, width=0.12, fillcolor=black];
+  IDLE [label="IDLE\ntx=1\nbusy=0", shape=doublecircle];
+  START [label="START"];
+  DATA [label="DATA"];
+  STOP [label="STOP"];
+  init -> IDLE [label="rst=1"];
+  IDLE -> IDLE [label="tx_start=0"];
+  IDLE -> START [label="tx_start=1 /\nshreg<=tx_data,\nbusy<=1"];
+  START -> START [label="bit_tick=0"];
+  START -> DATA [label="bit_tick=1 /\ntx<=0 (старт-біт),\nbit_idx<=0"];
+  DATA -> DATA [label="bit_tick=1, bit_idx<7 /\ntx<=shreg(0), зсув, bit_idx+1"];
+  DATA -> STOP [label="bit_tick=1, bit_idx=7 /\ntx<=shreg(0) (D7)"];
+  STOP -> STOP [label="bit_tick=1, stop_on=0 /\ntx<=1, stop_on<=1"];
+  STOP -> IDLE [label="bit_tick=1, stop_on=1 /\ntx_done<=1, busy<=0"];
+}

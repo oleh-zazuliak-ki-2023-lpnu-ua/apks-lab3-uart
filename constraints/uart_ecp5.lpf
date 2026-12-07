@@ -1,0 +1,2 @@
+# Обмеження для Lattice ECP5 LFE5U-25F (корпус CABGA256), тактова частота 100 МГц
+FREQUENCY PORT "clk" 100 MHZ;

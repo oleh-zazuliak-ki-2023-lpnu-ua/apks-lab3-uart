@@ -1,0 +1,23 @@
+digraph uart_top {
+  rankdir=LR; dpi=150; bgcolor=white; compound=true;
+  node [shape=box, style="filled,rounded", fillcolor="#e8eef8", color="#1f4e9c", fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=9];
+  subgraph cluster_top { label="uart_top (CLK_FREQ = 100 МГц, BAUD = 115200)"; fontname="DejaVu Sans"; color="#888888"; style=dashed;
+    btx [label="baud_gen\n(OVERSAMPLE=1)\nDIV = 868"];
+    brx [label="baud_gen\n(OVERSAMPLE=16)\nDIV = 54"];
+    tx [label="uart_tx\nFSM IDLE/START/DATA/STOP\nзсувний регістр 8 біт"];
+    rx [label="uart_rx\n2-FF синхронізатор\nFSM + зсувний регістр"];
+    mux [label="MUX\nloop_en", shape=trapezium, fillcolor="#fff3d6", style=filled];
+    btx -> tx [label="bit_tick"];
+    brx -> rx [label="os_tick"];
+    tx -> mux [label="tx_line"];
+    mux -> rx [label="rx_line"];
+  }
+  in [shape=plaintext, style="", label="clk, rst\ntx_start\ntx_data[7:0]"];
+  rxd [shape=plaintext, style="", label="rxd"];
+  txd [shape=plaintext, style="", label="txd"];
+  out1 [shape=plaintext, style="", label="tx_busy, tx_done"];
+  out2 [shape=plaintext, style="", label="rx_data[7:0]\nrx_valid\nrx_frame_err"];
+  in -> tx; in -> btx [style=dotted, label="en = busy | tx_start"];
+  tx -> txd; tx -> out1; rxd -> mux; rx -> out2;
+}

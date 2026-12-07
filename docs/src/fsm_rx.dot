@@ -1,0 +1,18 @@
+digraph fsm_rx {
+  rankdir=LR; dpi=150; bgcolor=white;
+  node [shape=circle, style=filled, fillcolor="#e8eef8", color="#1f4e9c", fontname="DejaVu Sans", fontsize=12, width=1.1, fixedsize=true];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#333333"];
+  init [shape=point, width=0.12, fillcolor=black];
+  IDLE [label="IDLE\nos_cnt=0", shape=doublecircle];
+  START [label="START"];
+  DATA [label="DATA"];
+  STOP [label="STOP"];
+  init -> IDLE [label="rst=1"];
+  IDLE -> IDLE [label="немає фронту 1→0"];
+  IDLE -> START [label="спадаючий фронт\nrx_s3=1, rx_s2=0"];
+  START -> IDLE [label="os_cnt=7, rx_s2=1\n(завада)"];
+  START -> DATA [label="os_cnt=7, rx_s2=0\n(середина старт-біта)"];
+  DATA -> DATA [label="os_cnt=15, bit_idx<7 /\nshreg<=rx&shreg(7:1)"];
+  DATA -> STOP [label="os_cnt=15, bit_idx=7"];
+  STOP -> IDLE [label="os_cnt=15:\nrx=1 → rx_valid, rx_data<=shreg\nrx=0 → rx_frame_err"];
+}
